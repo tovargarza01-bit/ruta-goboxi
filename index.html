@@ -224,6 +224,8 @@ td{padding:8px;border-top:1px solid var(--line);vertical-align:middle}
 td select{min-height:36px;padding:4px 6px;font-size:14px}
 td button{min-height:36px;padding:4px 10px;font-size:14px}
 td input{min-height:36px;padding:4px 8px;font-size:14px}
+/* barra para mover la tabla de paradas hacia los lados */
+@media(min-width:701px){.tscroll{overflow:auto;max-height:calc(100vh - 100px);border:1px solid var(--line);border-radius:12px;background:#fff}.tscroll table{min-width:1500px;overflow:visible}.tscroll thead th{position:sticky;top:0;background:var(--bg3);z-index:1}.tscroll::-webkit-scrollbar{height:16px;width:12px}.tscroll::-webkit-scrollbar-track{background:var(--bg3)}.tscroll::-webkit-scrollbar-thumb{background:#8b91b5;border-radius:8px;border:3px solid var(--bg3)}.tscroll::-webkit-scrollbar-thumb:hover{background:var(--navy)}}
 @media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .rvs{display:grid;gap:10px}
 .rvc{background:#fff;border:1px solid var(--line);border-left:8px solid var(--s);border-radius:12px;padding:12px;display:grid;gap:8px}
@@ -382,7 +384,7 @@ footer{padding:28px 16px 40px}
   <div class="seg" id="stMode" style="margin-bottom:12px"><button data-stm="todas">Todas las paradas</button><button data-stm="rev">Revisar ubicaciones</button></div>
   <div id="stTodas">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px"><button class="pri" id="allMan">📅 Mover las que no se entregaron</button><span class="note">Escoges el día en el calendario y se pasan ahí las pendientes y las "no entregadas". Se quedan con el mismo repartidor (las de punto medio, sin dueño).</span></div>
-    <table class="stack"><thead><tr><th>Folio</th><th>Cliente</th><th>Dirección</th><th>Ubicación</th><th>Artículos</th><th>Cobrar</th><th>Estado</th><th>Repartidor</th><th>Vendedora</th><th>Punto medio</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="tscroll" tabindex="0" role="region" aria-label="Tabla de paradas, se mueve hacia los lados"><table class="stack"><thead><tr><th>Folio</th><th>Cliente</th><th>Dirección</th><th>Ubicación</th><th>Artículos</th><th>Cobrar</th><th>Estado</th><th>Repartidor</th><th>Vendedora</th><th>Punto medio</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
   </div>
   <div id="stRev" hidden>
     <p class="note" style="margin-top:0">Revisa aquí, antes de que salgan, a dónde va a llegar Google Maps en cada parada. <b>Ver en Maps</b> te abre exactamente el punto que usará el repartidor. Si está bien, pica <b>Verificada</b>. Si está mal, pega el link correcto de Google Maps (o las coordenadas) en el cuadro.</p>
